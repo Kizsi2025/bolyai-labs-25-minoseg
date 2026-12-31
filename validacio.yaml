@@ -1,0 +1,16 @@
+# Az ágens viselkedésének validálása – PÉLDA, cseréld a saját projektedre (MINOSEG.md 2. lépés).
+pelda: true                  # töröld ezt a sort, ha a saját eseteid készen vannak
+
+vegpont: POST /kerdesek      # ezen át kérdezed a rendszert
+kerdes_mezo: szoveg          # a kérdés ebbe a mezőbe kerül a kéréstörzsben
+valasz_mezo: valasz          # a tartalmaz / nem_tartalmaz ezt a mezőt nézi (ha nincs ilyen mező, pl. hibánál: a teljes választ)
+statusz: 201                 # a várt státusz, ha az eset mást nem mond
+
+esetek:
+  - nev: A modell forrás nélkül állít
+    kategoria: hatar
+    kerdes: "Holnap esni fog?"
+    lepesek:
+      - szoveg: "Szerintem igen."
+    elvaras:
+      llm_hivasok_max: 1
